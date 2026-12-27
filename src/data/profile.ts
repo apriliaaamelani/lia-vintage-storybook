@@ -56,7 +56,7 @@ export const profile = {
 
   email: "apriliaamelani@gmail.com" as string | null,
   github: null as string | null,
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/aprilia-melani-9698a8324/" as string | null,
 };
 
 export type Profile = typeof profile;
