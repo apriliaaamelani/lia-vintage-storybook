@@ -22,7 +22,18 @@ export function Education() {
           <Washi className="washi-sage -top-3 right-10 rotate-2" />
           <div aria-hidden="true" className="relative mx-auto flex size-44 items-center justify-center rounded-full border border-dusty bg-ivory shadow-paper">
             <span className="absolute inset-2 rounded-full border border-dashed border-dusty" />
-            <GraduationCap className="size-20 text-rose" strokeWidth={1.2} />
+            {education.logoUrl ? (
+              <img
+                src={education.logoUrl}
+                alt=""
+                width={400}
+                height={534}
+                loading="lazy"
+                className="relative h-28 w-auto"
+              />
+            ) : (
+              <GraduationCap className="size-20 text-rose" strokeWidth={1.2} />
+            )}
             <Rose className="absolute -bottom-3 -left-3 w-14 -rotate-12" />
             <Rose className="absolute -top-2 -right-3 w-11 rotate-12" />
             <Bow className="absolute -bottom-6 left-1/2 -ml-7 w-14" />
