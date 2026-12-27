@@ -1,5 +1,4 @@
 import portrait from "@/assets/profile/aprilia-melani-portrait.jpg";
-import universityLogo from "@/assets/profile/unama-logo.png.asset.json";
 
 /**
  * Personal information. Edit values here; `null` means "not provided yet"
@@ -42,12 +41,11 @@ export const profile = {
     degree: "Bachelor's Degree in Informatics Engineering",
     faculty: "Faculty of Computer Science",
     gpa: "3.87/4.00",
-    /** University logo shown in the Education card; `null` shows a graduation cap. */
-    logoUrl: universityLogo.url as string | null,
+    logoUrl: null as string | null,
   },
 
   /** Import a photo from src/assets/profile/ and put its URL here. */
-  photoUrl: portrait.url as string | null,
+  photoUrl: portrait as string | null,
   /** Put the PDF in public/cv/ and set e.g. "/cv/aprilia-melani-cv.pdf". */
   cvUrl: null as string | null,
 
