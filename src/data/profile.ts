@@ -1,4 +1,4 @@
-import portrait from "@/assets/profile/aprilia-melani-portrait.jpg.asset.json";
+import portrait from "@/assets/profile/aprilia-melani-portrait.jpg";
 import universityLogo from "@/assets/profile/unama-logo.png.asset.json";
 
 /**
