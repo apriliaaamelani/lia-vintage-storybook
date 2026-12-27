@@ -27,7 +27,7 @@ import {
 } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-import { Reveal, SectionHeading, ToBeAdded, Washi, btnOutline, btnPrimary, chip } from "./decor";
+import { Reveal, SectionHeading, ToBeAdded, btnOutline, btnPrimary, chip } from "./decor";
 
 const categoryIcon: Record<ProjectCategory, LucideIcon> = {
   MLOps: Workflow,
@@ -64,23 +64,64 @@ function Thumbnail({ project, className }: { project: Project; className?: strin
   );
 }
 
-function ProjectLinks({ project }: { project: Project }) {
-  if (!project.githubUrl && !project.demoUrl) return null;
+function ProjectLinks({ project, github = true }: { project: Project; github?: boolean }) {
   return (
     <>
-      {project.githubUrl ? (
-        <a href={project.githubUrl} target="_blank" rel="noreferrer" className={cn(btnOutline, "px-4 py-2")}>
+      {github && project.githubUrl ? (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(btnOutline, "px-4 py-2")}
+          aria-label={`GitHub repository: ${project.title}`}
+        >
           <Github className="size-4" aria-hidden="true" />
           GitHub
         </a>
       ) : null}
       {project.demoUrl ? (
-        <a href={project.demoUrl} target="_blank" rel="noreferrer" className={cn(btnOutline, "px-4 py-2")}>
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(btnOutline, "px-4 py-2")}
+        >
           <ExternalLink className="size-4" aria-hidden="true" />
           Live Demo
         </a>
       ) : null}
     </>
+  );
+}
+
+function RepositoryButtons({ project }: { project: Project }) {
+  const repos = project.repositories;
+  if (!repos.length) return null;
+  const several = repos.length > 1;
+  return (
+    <div className="border border-rose-deep/40 bg-lace p-4">
+      {several ? (
+        <p className="mb-3 font-plain text-xs font-medium tracking-[0.2em] text-rose-deep uppercase">
+          View Source Code on GitHub
+        </p>
+      ) : null}
+      <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {repos.map((repo) => (
+          <li key={repo.url} className="min-w-0">
+            <a
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(btnPrimary, "w-full text-center sm:w-auto")}
+              aria-label={several ? `${repo.label}: view source code on GitHub` : undefined}
+            >
+              <Github className="size-4 shrink-0" aria-hidden="true" />
+              {repo.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -98,6 +139,8 @@ function ProjectDetails({ project }: { project: Project }) {
   return (
     <div className="space-y-5">
       <Thumbnail project={project} className="aspect-[16/7]" />
+
+      <RepositoryButtons project={project} />
 
       <DetailBlock title="Project overview">
         <p>{details.overview}</p>
@@ -188,9 +231,9 @@ function ProjectDetails({ project }: { project: Project }) {
         )}
       </DetailBlock>
 
-      {project.githubUrl || project.demoUrl ? (
+      {project.demoUrl ? (
         <div className="flex flex-wrap gap-3 border-t border-dashed border-dusty pt-5">
-          <ProjectLinks project={project} />
+          <ProjectLinks project={project} github={false} />
         </div>
       ) : null}
     </div>
@@ -220,9 +263,9 @@ export function Projects({
     <section id="projects" className="relative bg-paper px-4 py-24 sm:px-6">
       <div aria-hidden="true" className="lace-h absolute inset-x-0 top-0" />
       <SectionHeading
-        title="My Project"
+        title="My Projects"
         subtitle="A collection of my projects in data, machine learning, and intelligent systems."
-        script="pages I'm proud of"
+        eyebrow="Selected Work"
       />
 
       <div
@@ -255,12 +298,8 @@ export function Projects({
         {visible.map((project, index) => (
           <li key={project.slug} className="rise-in" style={{ animationDelay: `${index * 70}ms` }}>
             <article
-              className={cn(
-                "paper-card paper-lift relative flex h-full flex-col p-4 pt-6",
-                index % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]",
-              )}
+              className="paper-card relative flex h-full flex-col border-rose-deep! p-4 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift"
             >
-              <Washi className={cn("-top-3 left-1/2 -ml-13", index % 2 ? "washi-sage rotate-3" : "-rotate-3")} />
               <Thumbnail project={project} />
               <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-rose-deep uppercase">
                 {project.category}

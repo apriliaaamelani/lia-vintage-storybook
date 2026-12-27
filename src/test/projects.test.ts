@@ -9,8 +9,8 @@ describe("project filters", () => {
 
   it("shows only the two image classification projects for that filter", () => {
     expect(filterProjects(projects, "Image Classification").map((p) => p.title)).toEqual([
+      "Multi-Class Spice Image Classification",
       "Palm Oil Leaf Disease Detection",
-      "Spice Image Classification",
     ]);
   });
 
@@ -20,6 +20,16 @@ describe("project filters", () => {
     ]);
     expect(filterProjects(projects, "ETL")).toHaveLength(1);
     expect(filterProjects(projects, "Recommendation System")).toHaveLength(1);
+  });
+
+  it("gives every project a GitHub link, and Diabetes Prediction MLOps two repositories", () => {
+    expect(projects.every((p) => p.githubUrl?.startsWith("https://github.com/apriliaaamelani"))).toBe(true);
+    const diabetes = projects.find((p) => p.title === "Diabetes Prediction MLOps");
+    expect(diabetes?.repositories.map((r) => r.label)).toEqual([
+      "Data Pipeline & CI",
+      "Training, Tracking & Observability",
+    ]);
+    expect(diabetes?.githubUrl).toBe(diabetes?.repositories[0]?.url);
   });
 
   it("falls back to all projects for an unknown filter", () => {

@@ -104,14 +104,23 @@ export function SectionHeading({
   title,
   subtitle,
   script,
+  eyebrow,
 }: {
   title: string;
   subtitle?: string;
+  /** Small handwritten line above the title. */
   script?: string;
+  /** Small uppercase sans-serif line above the title. */
+  eyebrow?: string;
 }) {
   return (
     <Reveal className="mx-auto mb-12 max-w-2xl text-center">
       {script ? <p className="font-script text-3xl text-rose-deep">{script}</p> : null}
+      {eyebrow ? (
+        <p className="mb-3 font-plain text-sm font-medium tracking-[0.3em] text-rose-deep uppercase">
+          {eyebrow}
+        </p>
+      ) : null}
       <h2 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{title}</h2>
       <Sprig className="mx-auto mt-3 h-6 w-32" />
       {subtitle ? <p className="mt-3 text-lg text-brown italic">{subtitle}</p> : null}
