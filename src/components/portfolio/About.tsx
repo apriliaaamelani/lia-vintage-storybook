@@ -39,7 +39,7 @@ export function About() {
               “{profile.motto}”
             </p>
 
-            <h3 className="mt-8 font-display text-xl font-semibold text-ink">Career interests</h3>
+            <h3 className="mt-8 font-display text-xl font-semibold text-ink">Technical Focus</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {profile.careerInterests.map((interest) => (
                 <li key={interest} className={chip}>
@@ -48,7 +48,7 @@ export function About() {
               ))}
             </ul>
 
-            <h3 className="mt-8 font-display text-xl font-semibold text-ink">Personal strengths</h3>
+            <h3 className="mt-8 font-display text-xl font-semibold text-ink">Engineering Principles</h3>
             <ul className="mt-3 space-y-2">
               {profile.strengths.map((strength) => (
                 <li key={strength} className="flex items-start gap-2.5 text-ink">
