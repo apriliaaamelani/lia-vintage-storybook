@@ -1,8 +1,9 @@
 import {
-  ArrowRight,
+  ArrowDown,
   Database,
   ExternalLink,
   Github,
+  ImagePlus,
   Leaf,
   Sparkles,
   Workflow,
@@ -125,11 +126,62 @@ function RepositoryButtons({ project }: { project: Project }) {
   );
 }
 
-function DetailBlock({ title, children }: { title: string; children: ReactNode }) {
+/** Renders **bold** and `code` marks from the project data. */
+function RichText({ text }: { text: string }) {
   return (
-    <section className="border-t border-dashed border-dusty pt-4">
-      <h3 className="font-display text-lg font-semibold text-rose-deep">{title}</h3>
-      <div className="mt-2 text-ink">{children}</div>
+    <>
+      {text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, index) => {
+        if (part.startsWith("**")) {
+          return (
+            <strong key={index} className="font-semibold text-rose-deep">
+              {part.slice(2, -2)}
+            </strong>
+          );
+        }
+        if (part.startsWith("`")) {
+          return (
+            <code
+              key={index}
+              className="rounded-sm bg-blush/60 px-1 py-0.5 font-mono text-[0.85em] break-words text-ink"
+            >
+              {part.slice(1, -1)}
+            </code>
+          );
+        }
+        return part;
+      })}
+    </>
+  );
+}
+
+function Prose({ text }: { text: string | null }) {
+  return text ? (
+    <p>
+      <RichText text={text} />
+    </p>
+  ) : (
+    <ToBeAdded />
+  );
+}
+
+function DetailBlock({
+  number,
+  title,
+  children,
+}: {
+  number: number;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="border-t border-rose-deep/25 pt-5">
+      <h3 className="flex items-baseline gap-3 font-display text-xl font-semibold text-ink">
+        <span className="font-plain text-xs font-medium tracking-[0.2em] text-rose-deep">
+          {String(number).padStart(2, "0")}
+        </span>
+        {title}
+      </h3>
+      <div className="mt-2.5 text-ink">{children}</div>
     </section>
   );
 }
@@ -137,50 +189,43 @@ function DetailBlock({ title, children }: { title: string; children: ReactNode }
 function ProjectDetails({ project }: { project: Project }) {
   const { details } = project;
   return (
-    <div className="space-y-5">
-      <Thumbnail project={project} className="aspect-[16/7]" />
-
+    <div className="space-y-6">
       <RepositoryButtons project={project} />
 
-      <DetailBlock title="Project overview">
-        <p>{details.overview}</p>
+      <DetailBlock number={1} title="Problem Statement">
+        <Prose text={details.problem} />
       </DetailBlock>
 
-      <DetailBlock title="Problem statement">
-        {details.problem ? <p>{details.problem}</p> : <ToBeAdded />}
+      <DetailBlock number={2} title="Project Objectives">
+        <Prose text={details.objectives} />
       </DetailBlock>
 
-      <DetailBlock title="Project objectives">
-        {details.objectives.length ? (
-          <ul className="list-disc space-y-1 pl-5">
-            {details.objectives.map((objective) => (
-              <li key={objective}>{objective}</li>
-            ))}
-          </ul>
-        ) : (
-          <ToBeAdded />
-        )}
+      <DetailBlock number={3} title="Dataset">
+        <Prose text={details.dataset} />
       </DetailBlock>
 
-      <DetailBlock title="Dataset">
-        {details.dataset ? <p>{details.dataset}</p> : <ToBeAdded />}
+      <DetailBlock number={4} title="Methodology">
+        <Prose text={details.methodology} />
       </DetailBlock>
 
-      <DetailBlock title="Methodology">
-        {details.methodology ? <p>{details.methodology}</p> : <ToBeAdded />}
-      </DetailBlock>
-
-      <DetailBlock title="Workflow diagram">
+      <DetailBlock number={5} title="Workflow Diagram">
         {details.workflow.length ? (
-          <ol className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <ol className="mt-1 flex flex-col items-center">
             {details.workflow.map((step, index) => (
-              <li key={step} className="flex flex-col items-center gap-2 sm:flex-row">
+              <li key={step} className="flex w-full max-w-xl flex-col items-center">
                 {index > 0 ? (
-                  <ArrowRight className="size-4 shrink-0 rotate-90 text-rose sm:rotate-0" aria-hidden="true" />
+                  <span aria-hidden="true" className="flex flex-col items-center text-rose-deep">
+                    <span className="h-4 w-px bg-rose-deep/50" />
+                    <ArrowDown className="-mt-1 size-4" />
+                  </span>
                 ) : null}
-                <span className="w-full rounded-sm border border-dusty bg-lace px-3 py-2 text-center text-sm font-semibold text-ink shadow-paper sm:w-auto">
-                  <span className="mr-1.5 text-rose">{index + 1}.</span>
-                  {step}
+                <span className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border border-rose-deep/40 bg-lace px-4 py-3 shadow-paper">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary font-plain text-xs font-medium text-primary-foreground">
+                    {index + 1}
+                  </span>
+                  <span className="min-w-0 text-sm font-semibold text-ink">
+                    <RichText text={step} />
+                  </span>
                 </span>
               </li>
             ))}
@@ -190,10 +235,10 @@ function ProjectDetails({ project }: { project: Project }) {
         )}
       </DetailBlock>
 
-      <DetailBlock title="Technologies used">
-        {project.technologies.length ? (
+      <DetailBlock number={6} title="Technologies Used">
+        {details.technologies.length ? (
           <ul className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
+            {details.technologies.map((tech) => (
               <li key={tech} className={chip}>
                 {tech}
               </li>
@@ -204,35 +249,54 @@ function ProjectDetails({ project }: { project: Project }) {
         )}
       </DetailBlock>
 
-      <DetailBlock title="My contribution">
-        {project.contribution ? <p>{project.contribution}</p> : <ToBeAdded />}
+      <DetailBlock number={7} title="My Contribution">
+        <Prose text={details.contribution} />
       </DetailBlock>
 
-      <DetailBlock title="Evaluation and results">
-        {details.results ? <p>{details.results}</p> : <ToBeAdded />}
-      </DetailBlock>
-
-      <DetailBlock title="Project screenshots">
-        {details.screenshots.length ? (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {details.screenshots.map((shot) => (
-              <li key={shot.url}>
-                <figure className="bg-lace p-2 shadow-paper">
-                  <img src={shot.url} alt={shot.caption} loading="lazy" className="w-full" />
-                  <figcaption className="pt-2 text-center text-sm text-brown italic">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              </li>
+      <DetailBlock number={8} title="Evaluation and Results">
+        {details.metrics.length ? (
+          <dl className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))]">
+            {details.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex flex-col-reverse border border-rose-deep/40 bg-lace px-3 py-3 text-center shadow-paper"
+              >
+                <dt className="mt-1 font-plain text-[0.7rem] leading-snug font-medium tracking-[0.12em] text-brown uppercase">
+                  {metric.label}
+                </dt>
+                <dd className="font-display text-2xl font-semibold text-rose-deep">
+                  {metric.value}
+                </dd>
+              </div>
             ))}
-          </ul>
-        ) : (
-          <ToBeAdded />
-        )}
+          </dl>
+        ) : null}
+        <Prose text={details.results} />
+      </DetailBlock>
+
+      <DetailBlock number={9} title="Project Screenshot">
+        <figure className="border border-rose-deep/40 bg-lace p-3 shadow-paper">
+          {details.screenshot.url ? (
+            <img
+              src={details.screenshot.url}
+              alt={details.screenshot.caption}
+              loading="lazy"
+              className="w-full border border-blush"
+            />
+          ) : (
+            <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 border border-dashed border-dusty bg-ivory px-4 text-center text-brown">
+              <ImagePlus className="size-8 text-rose" aria-hidden="true" />
+              <span className="text-sm italic">Screenshot to be added</span>
+            </div>
+          )}
+          <figcaption className="pt-3 text-center text-sm text-brown italic">
+            {details.screenshot.caption}
+          </figcaption>
+        </figure>
       </DetailBlock>
 
       {project.demoUrl ? (
-        <div className="flex flex-wrap gap-3 border-t border-dashed border-dusty pt-5">
+        <div className="flex flex-wrap gap-3 border-t border-rose-deep/25 pt-5">
           <ProjectLinks project={project} github={false} />
         </div>
       ) : null}

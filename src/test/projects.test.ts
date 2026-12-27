@@ -32,6 +32,23 @@ describe("project filters", () => {
     expect(diabetes?.githubUrl).toBe(diabetes?.repositories[0]?.url);
   });
 
+  it("fills all nine detail sections for every project", () => {
+    for (const { title, details } of projects) {
+      const texts = [
+        details.problem,
+        details.objectives,
+        details.dataset,
+        details.methodology,
+        details.contribution,
+        details.results,
+        details.screenshot.caption,
+      ];
+      expect(texts.every((text) => Boolean(text?.trim())), title).toBe(true);
+      expect(details.workflow.length, title).toBeGreaterThanOrEqual(5);
+      expect(details.technologies.length, title).toBeGreaterThan(0);
+    }
+  });
+
   it("falls back to all projects for an unknown filter", () => {
     expect(filterProjects(projects, "Nonsense")).toHaveLength(5);
   });
