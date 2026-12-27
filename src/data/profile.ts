@@ -16,7 +16,7 @@ export const profile = {
   focusLine: "Machine Learning • MLOps • Data Engineering",
   footerLine: "Data Science • Machine Learning • Data Engineering",
   intro:
-    "I am an Informatics Engineering graduate with a passion for data, machine learning, and intelligent systems. I enjoy building data-driven solutions, developing machine learning pipelines, and transforming raw data into meaningful insights.",
+    "I am an AI & Machine Learning Engineer specializing in end-to-end ML pipelines, automated data workflows, and scalable intelligent applications. From data extraction and feature engineering to model deployment and monitoring, I build production-ready systems backed by rigorous experimentation.",
   bio: [
     "I'm Aprilia Melani — friends call me Lia. I graduated in Informatics Engineering from Universitas Dinamika Bangsa with a GPA of 3.87/4.00.",
     "My work centres on Machine Learning, MLOps, Data Engineering, and Data Science. I enjoy building data-driven solutions, developing machine learning pipelines, and transforming raw data into meaningful insights.",
