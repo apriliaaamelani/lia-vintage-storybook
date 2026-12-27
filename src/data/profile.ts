@@ -37,12 +37,6 @@ export const profile = {
     "Computer Vision",
     "Recommendation Systems",
   ],
-  strengths: [
-    "A genuine passion for data and intelligent systems",
-    "Building data-driven solutions end to end",
-    "Turning raw data into meaningful insights",
-    "Always learning, building, and growing",
-  ],
   education: {
     university: "Universitas Dinamika Bangsa",
     degree: "Bachelor's Degree in Informatics Engineering",

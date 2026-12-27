@@ -1,4 +1,4 @@
-import { GraduationCap, Heart } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
@@ -44,16 +44,6 @@ export function About() {
               {profile.careerInterests.map((interest) => (
                 <li key={interest} className={chip}>
                   {interest}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="mt-8 font-display text-xl font-semibold text-ink">Engineering Principles</h3>
-            <ul className="mt-3 space-y-2">
-              {profile.strengths.map((strength) => (
-                <li key={strength} className="flex items-start gap-2.5 text-ink">
-                  <Heart className="mt-1.5 size-3.5 shrink-0 fill-dusty text-rose" aria-hidden="true" />
-                  {strength}
                 </li>
               ))}
             </ul>
