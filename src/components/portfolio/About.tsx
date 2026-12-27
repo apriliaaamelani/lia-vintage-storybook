@@ -9,7 +9,7 @@ export function About() {
   const { education } = profile;
   return (
     <section id="about" className="bg-paper px-4 py-24 sm:px-6">
-      <SectionHeading title="About Me" subtitle="A little story about my journey." script="dear diary" />
+      <SectionHeading title="About Me" subtitle="A little story about my journey." script="profile" />
       <Reveal className="mx-auto max-w-5xl">
         <div className="paper-card relative grid gap-10 p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr]">
           <Washi className="-top-3 left-1/2 -ml-13 rotate-1" />
