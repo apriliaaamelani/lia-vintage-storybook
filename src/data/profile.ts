@@ -1,0 +1,60 @@
+/**
+ * Personal information. Edit values here; `null` means "not provided yet"
+ * and the site shows a placeholder or switches the related button off.
+ */
+export const profile = {
+  name: "Aprilia Melani",
+  nickname: "Lia",
+  initials: "AM",
+  role: "Informatics Engineering Graduate",
+  portfolioName: "Aprilia Melani's Portfolio",
+  tagline: "Turning Data into Intelligent Solutions.",
+  motto: "Learning, building, and growing through data and technology.",
+  focusLine: "Machine Learning • MLOps • Data Engineering",
+  footerLine: "Data Science • Machine Learning • Data Engineering",
+  intro:
+    "I am an Informatics Engineering graduate with a passion for data, machine learning, and intelligent systems. I enjoy building data-driven solutions, developing machine learning pipelines, and transforming raw data into meaningful insights.",
+  bio: [
+    "I'm Aprilia Melani — friends call me Lia. I graduated in Informatics Engineering from Universitas Dinamika Bangsa with a GPA of 3.87/4.00.",
+    "My work centres on Machine Learning, MLOps, Data Engineering, and Data Science. I enjoy building data-driven solutions, developing machine learning pipelines, and transforming raw data into meaningful insights.",
+  ],
+  focusAreas: [
+    "Machine Learning",
+    "MLOps",
+    "Data Engineering",
+    "Data Science",
+    "Computer Vision",
+    "Recommendation Systems",
+  ],
+  careerInterests: [
+    "Machine Learning Engineering",
+    "MLOps",
+    "Data Engineering",
+    "Data Science",
+    "Computer Vision",
+    "Recommendation Systems",
+  ],
+  strengths: [
+    "A genuine passion for data and intelligent systems",
+    "Building data-driven solutions end to end",
+    "Turning raw data into meaningful insights",
+    "Always learning, building, and growing",
+  ],
+  education: {
+    university: "Universitas Dinamika Bangsa",
+    degree: "Bachelor's Degree in Informatics Engineering",
+    faculty: "Faculty of Computer Science",
+    gpa: "3.87/4.00",
+  },
+
+  /** Import a photo from src/assets/profile/ and put its URL here. */
+  photoUrl: null as string | null,
+  /** Put the PDF in public/cv/ and set e.g. "/cv/aprilia-melani-cv.pdf". */
+  cvUrl: null as string | null,
+
+  email: null as string | null,
+  github: null as string | null,
+  linkedin: null as string | null,
+};
+
+export type Profile = typeof profile;

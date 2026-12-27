@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio content lives in `src/data/*.ts` (profile, skills, projects, experience, certificates); components only render it. Why: the owner edits content without touching layout.
+- A `null` or empty data field renders a "to be added" note and hides or disables its button; never invent content or link to an empty page. Why: the owner forbade fabricated details.
