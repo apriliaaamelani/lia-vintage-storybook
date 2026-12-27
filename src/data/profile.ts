@@ -9,7 +9,7 @@ export const profile = {
   name: "Aprilia Melani",
   nickname: "Lia",
   initials: "AM",
-  role: "Informatics Engineering Graduate",
+  role: "AI & Machine Learning Engineer",
   portfolioName: "Aprilia Melani's Portfolio",
   tagline: "Turning Data into Intelligent Solutions.",
   motto: "Learning, building, and growing through data and technology.",
