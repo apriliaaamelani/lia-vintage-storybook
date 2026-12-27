@@ -1,9 +1,8 @@
-import type { CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-import { Bow, Rose, Washi, btnPrimary } from "./decor";
+import { Rose, Washi, btnPrimary } from "./decor";
 import { CvButton, SocialLinks } from "./links";
 
 export function Polaroid({ caption, className }: { caption: string; className?: string }) {
@@ -40,8 +39,8 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-floral sm:w-24 lg:w-[34%]" />
       <div aria-hidden="true" className="lace-v absolute inset-y-0 left-14 sm:left-24 lg:left-[34%]" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pt-20 pb-20 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pt-24 lg:pb-28">
-        <div className="paper-card rise-in relative px-6 py-10 sm:px-10">
+      <div className="relative mx-auto max-w-6xl px-4 pt-20 pb-20 sm:px-6 lg:pt-24 lg:pb-28">
+        <div className="paper-card rise-in relative mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-12">
           <Washi className="-top-3 left-8 -rotate-3" />
           <Washi className="washi-sage -top-3 right-8 rotate-2" />
           <p className="font-plain text-sm font-medium tracking-[0.25em] text-rose-deep uppercase sm:text-base">
@@ -72,12 +71,6 @@ export function Hero() {
           <SocialLinks className="mt-7" />
         </div>
 
-        <div className="rise-in relative mx-auto w-full max-w-64 [animation-delay:200ms] sm:max-w-xs lg:max-w-sm">
-          <Rose className="float-soft absolute -top-10 -left-10 z-10 w-20" style={{ "--tilt": "-14deg" } as CSSProperties} />
-          <Rose className="float-soft absolute -right-8 -bottom-8 z-10 w-16 [animation-delay:2s]" style={{ "--tilt": "18deg" } as CSSProperties} />
-          <Bow className="ribbon-sway absolute -top-9 left-1/2 z-10 -ml-10 w-20" />
-          <Polaroid caption={`${profile.nickname} ♡`} className="rotate-2" />
-        </div>
       </div>
       <div aria-hidden="true" className="lace-h absolute inset-x-0 bottom-0 rotate-180" />
     </section>
