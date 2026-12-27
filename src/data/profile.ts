@@ -19,7 +19,7 @@ export const profile = {
     "I am an AI & Machine Learning Engineer specializing in end-to-end ML pipelines, automated data workflows, and scalable intelligent applications. From data extraction and feature engineering to model deployment and monitoring, I build production-ready systems backed by rigorous experimentation.",
   bio: [
     "I’m Aprilia Melani (Lia), an AI & Machine Learning Engineer specializing in end-to-end machine learning pipelines, data engineering, and MLOps. Rather than treating models as isolated experiments, I focus on the full lifecycle—from automated data extraction and feature engineering to model optimization, evaluation, and deployment.",
-    "My work centres on Machine Learning, MLOps, Data Engineering, and Data Science. I enjoy building data-driven solutions, developing machine learning pipelines, and transforming raw data into meaningful insights.",
+    "My technical work spans Computer Vision, Hybrid Recommendation Systems, and automated ETL workflows, backed by structured experimentation and reproducible code.",
   ],
   focusAreas: [
     "Machine Learning",
