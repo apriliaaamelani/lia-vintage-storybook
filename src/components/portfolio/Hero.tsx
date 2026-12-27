@@ -14,7 +14,9 @@ export function Polaroid({ caption, className }: { caption: string; className?: 
           <img
             src={profile.photoUrl}
             alt={`Portrait of ${profile.name}`}
-            className="size-full object-cover"
+            width={960}
+            height={1200}
+            className="size-full object-cover object-top mix-blend-multiply"
           />
         ) : (
           <div className="flex size-full flex-col items-center justify-center gap-3 border border-dashed border-dusty p-4 text-center">

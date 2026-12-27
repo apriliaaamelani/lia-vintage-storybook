@@ -1,3 +1,5 @@
+import portrait from "@/assets/profile/aprilia-melani-portrait.jpg.asset.json";
+
 /**
  * Personal information. Edit values here; `null` means "not provided yet"
  * and the site shows a placeholder or switches the related button off.
@@ -48,11 +50,11 @@ export const profile = {
   },
 
   /** Import a photo from src/assets/profile/ and put its URL here. */
-  photoUrl: null as string | null,
+  photoUrl: portrait.url as string | null,
   /** Put the PDF in public/cv/ and set e.g. "/cv/aprilia-melani-cv.pdf". */
   cvUrl: null as string | null,
 
-  email: null as string | null,
+  email: "apriliaamelani@gmail.com" as string | null,
   github: null as string | null,
   linkedin: null as string | null,
 };
