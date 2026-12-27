@@ -220,7 +220,7 @@ export function Projects({
     <section id="projects" className="relative bg-paper px-4 py-24 sm:px-6">
       <div aria-hidden="true" className="lace-h absolute inset-x-0 top-0" />
       <SectionHeading
-        title="My Project Diary"
+        title="My Project"
         subtitle="A collection of my projects in data, machine learning, and intelligent systems."
         script="pages I'm proud of"
       />
