@@ -44,8 +44,8 @@ export function Hero() {
         <div className="paper-card rise-in relative px-6 py-10 sm:px-10">
           <Washi className="-top-3 left-8 -rotate-3" />
           <Washi className="washi-sage -top-3 right-8 rotate-2" />
-          <p className="font-script text-3xl text-rose-deep sm:text-4xl">
-            Welcome to My Portfolio ♡
+          <p className="font-plain text-sm font-medium tracking-[0.25em] text-rose-deep uppercase sm:text-base">
+            Welcome to My Portfolio
           </p>
           <h1 className="mt-3 font-display text-3xl leading-tight font-semibold text-ink sm:text-4xl">
             Hi, I'm{" "}

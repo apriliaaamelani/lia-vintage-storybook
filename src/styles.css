@@ -85,6 +85,7 @@
   --font-script: "Great Vibes", "Allura", cursive;
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Lora", Georgia, serif;
+  --font-plain: "Jost", "Helvetica Neue", Arial, sans-serif;
   --shadow-paper: var(--shadow-paper);
   --shadow-lift: var(--shadow-lift);
 }
