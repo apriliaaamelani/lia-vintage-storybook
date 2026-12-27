@@ -55,7 +55,7 @@ export const profile = {
   cvUrl: null as string | null,
 
   email: "apriliaamelani@gmail.com" as string | null,
-  github: null as string | null,
+  github: "https://github.com/apriliaaamelani" as string | null,
   linkedin: "https://www.linkedin.com/in/aprilia-melani-9698a8324/" as string | null,
 };
 
