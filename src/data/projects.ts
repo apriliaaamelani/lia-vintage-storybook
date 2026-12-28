@@ -1,3 +1,13 @@
+import shot0 from "@/assets/projects/screenshots/grafana_dashboard.png";
+import shot1 from "@/assets/projects/screenshots/etl.png";
+import shot2 from "@/assets/projects/screenshots/recommendation.png";
+import shot3 from "@/assets/projects/screenshots/SVM_hog+c.png";
+import shot4 from "@/assets/projects/screenshots/palmoil.png";
+import shot5 from "@/assets/projects/screenshots/grafana_alerting.png";
+import shot6 from "@/assets/projects/screenshots/prometheus_metrics.png";
+import shot7 from "@/assets/projects/screenshots/ssdas.png";
+import shot8 from "@/assets/projects/screenshots/model_inference_demo.png";
+
 /**
  * Projects. Leave a field as `null` (or an empty list) until you have the
  * real information — the site shows a "to be added" note instead of
@@ -43,7 +53,7 @@ export type Project = {
     /** Key numbers shown as callout cards above the results text. */
     metrics: { value: string; label: string }[];
     /** Set `url` to an imported image to fill the screenshot frame. */
-    screenshot: { url: string | null; caption: string };
+    screenshots: { url: string; caption: string }[];
   };
 };
 
@@ -63,7 +73,7 @@ export const projects: Project[] = [
       "Docker",
       "Grafana",
     ],
-    thumbnailUrl: null,
+    thumbnailUrl: shot0,
     githubUrl: "https://github.com/apriliaaamelani/diabetes-mlops-data-pipeline",
     repositories: [
       {
@@ -108,10 +118,13 @@ export const projects: Project[] = [
       results:
         "Delivered a fully reproducible, version-controlled MLOps workflow with centralized experiment and artifact tracking on DagsHub, automated CI/CD model builds via GitHub Actions and Docker, and real-time operational and inference metric observability in Grafana.",
       metrics: [],
-      screenshot: {
-        url: null,
-        caption: "MLflow Experiment Tracking on DagsHub & Grafana Real-Time Monitoring Dashboard",
-      },
+      screenshots: [
+        { url: shot0, caption: "Grafana monitoring dashboard" },
+        { url: shot5, caption: "Grafana alert notifications" },
+        { url: shot6, caption: "Prometheus metrics" },
+        { url: shot7, caption: "DagsHub experiment tracking" },
+        { url: shot8, caption: "Model inference results" },
+      ],
     },
   },
   {
@@ -121,7 +134,7 @@ export const projects: Project[] = [
     description:
       "Automated Python ETL pipeline that scrapes fashion product listings, standardizes and converts currency values from USD to IDR, validates data integrity with 72% unit test coverage, and loads clean datasets into CSV and Google Sheets.",
     technologies: ["Python", "BeautifulSoup", "Pandas", "ETL", "Google Sheets API", "Pytest"],
-    thumbnailUrl: null,
+    thumbnailUrl: shot1,
     githubUrl: "https://github.com/apriliaaamelani/fashion-etl-data-pipeline",
     repositories: [
       {
@@ -159,10 +172,7 @@ export const projects: Project[] = [
       results:
         "Automated end-to-end ingestion and currency transformation from raw HTML into structured CSV and Google Sheets outputs, validated by automated `pytest` unit tests achieving **72% code coverage**.",
       metrics: [{ value: "72%", label: "Code coverage" }],
-      screenshot: {
-        url: null,
-        caption: "Automated ETL Pipeline Execution Logs & Cleaned Google Sheets Output",
-      },
+      screenshots: [{ url: shot1, caption: "ETL pipeline test coverage report" }],
     },
   },
   {
@@ -172,7 +182,7 @@ export const projects: Project[] = [
     description:
       "Weighted hybrid recommendation engine combining TF-IDF content-based filtering and GridSearchCV-tuned SVD collaborative filtering (RMSE 1.1198), achieving 0.8242 Mean Cosine Similarity@10 and 100% catalog coverage in a Streamlit app.",
     technologies: ["Python", "Scikit-learn", "TF-IDF", "SVD", "GridSearchCV", "Streamlit"],
-    thumbnailUrl: null,
+    thumbnailUrl: shot2,
     githubUrl: "https://github.com/apriliaaamelani/fashion-product-recommendation-system",
     repositories: [
       {
@@ -217,10 +227,7 @@ export const projects: Project[] = [
         { value: "0.8242", label: "Mean Cosine Similarity@10" },
         { value: "100.00%", label: "Catalog Coverage" },
       ],
-      screenshot: {
-        url: null,
-        caption: "Interactive Streamlit Fashion Recommendation Interface & Hybrid Ranking Output",
-      },
+      screenshots: [{ url: shot2, caption: "Fashion product recommendations" }],
     },
   },
   {
@@ -230,7 +237,7 @@ export const projects: Project[] = [
     description:
       "Computer vision classification system across 8 spice classes (4,134 images) using HOG and Color Histogram feature fusion, 600-component PCA, and balanced augmentation, achieving 87.06% test accuracy via Stratified 5-Fold Cross-Validation.",
     technologies: ["Python", "OpenCV", "HOG", "Color Histogram", "PCA", "SVM", "XGBoost"],
-    thumbnailUrl: null,
+    thumbnailUrl: shot3,
     githubUrl: "https://github.com/apriliaaamelani/spice-image-classification",
     repositories: [
       {
@@ -265,10 +272,7 @@ export const projects: Project[] = [
         { value: "81.00%", label: "XGBoost test accuracy" },
         { value: "71.00%", label: "KNN test accuracy" },
       ],
-      screenshot: {
-        url: null,
-        caption: "Confusion Matrix & Fold-by-Fold Cross-Validation Performance Comparison",
-      },
+      screenshots: [{ url: shot3, caption: "SVM confusion matrix for spice classification" }],
     },
   },
   {
@@ -278,7 +282,7 @@ export const projects: Project[] = [
     description:
       "Deep learning computer vision model built with MobileNetV2 to detect and classify diseases in oil palm leaves, deployed as an interactive web inference application using Flask and Hugging Face.",
     technologies: ["Python", "TensorFlow", "Keras", "MobileNetV2", "Flask", "Hugging Face"],
-    thumbnailUrl: null,
+    thumbnailUrl: shot4,
     githubUrl: "https://github.com/apriliaaamelani",
     repositories: [
       { label: "View Source Code on GitHub", url: "https://github.com/apriliaaamelani" },
@@ -306,10 +310,7 @@ export const projects: Project[] = [
       results:
         "Delivered a lightweight, end-to-end computer vision web application capable of classifying healthy versus diseased oil palm leaves in real time through a browser-based Flask and Hugging Face interface.",
       metrics: [],
-      screenshot: {
-        url: null,
-        caption: "Oil Palm Leaf Disease Detection Web Inference Interface (Flask & Hugging Face)",
-      },
+      screenshots: [{ url: shot4, caption: "Oil palm leaf analysis and detection results" }],
     },
   },
 ];

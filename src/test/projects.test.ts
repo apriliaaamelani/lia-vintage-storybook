@@ -41,8 +41,9 @@ describe("project filters", () => {
         details.methodology,
         details.contribution,
         details.results,
-        details.screenshot.caption,
+        ...details.screenshots.map((shot) => shot.caption),
       ];
+      expect(details.screenshots.length, title).toBeGreaterThan(0);
       expect(texts.every((text) => Boolean(text?.trim())), title).toBe(true);
       expect(details.workflow.length, title).toBeGreaterThanOrEqual(5);
       expect(details.technologies.length, title).toBeGreaterThan(0);

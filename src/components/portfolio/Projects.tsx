@@ -3,7 +3,6 @@ import {
   Database,
   ExternalLink,
   Github,
-  ImagePlus,
   Leaf,
   Sparkles,
   Workflow,
@@ -45,7 +44,7 @@ function Thumbnail({ project, className }: { project: Project; className?: strin
         src={project.thumbnailUrl}
         alt={`${project.title} preview`}
         loading="lazy"
-        className={cn("aspect-[16/10] w-full object-cover", className)}
+        className={cn("aspect-[16/10] w-full object-contain bg-lace", className)}
       />
     );
   }
@@ -274,25 +273,30 @@ function ProjectDetails({ project }: { project: Project }) {
         <Prose text={details.results} />
       </DetailBlock>
 
-      <DetailBlock number={9} title="Project Screenshot">
-        <figure className="border border-rose-deep/40 bg-lace p-3 shadow-paper">
-          {details.screenshot.url ? (
-            <img
-              src={details.screenshot.url}
-              alt={details.screenshot.caption}
-              loading="lazy"
-              className="w-full border border-blush"
-            />
-          ) : (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 border border-dashed border-dusty bg-ivory px-4 text-center text-brown">
-              <ImagePlus className="size-8 text-rose" aria-hidden="true" />
-              <span className="text-sm italic">Screenshot to be added</span>
-            </div>
-          )}
-          <figcaption className="pt-3 text-center text-sm text-brown italic">
-            {details.screenshot.caption}
-          </figcaption>
-        </figure>
+      <DetailBlock
+        number={9}
+        title={details.screenshots.length > 1 ? "Project Screenshots" : "Project Screenshot"}
+      >
+        <div className="space-y-5">
+          {details.screenshots.map(({ url, caption }) => (
+            <figure key={url} className="rounded-xl border border-blush bg-lace p-3">
+              <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open full-size image: ${caption}`}
+              >
+                <img
+                  src={url}
+                  alt={caption}
+                  loading="lazy"
+                  className="mx-auto max-h-96 w-full cursor-zoom-in object-contain"
+                />
+              </a>
+              <figcaption className="mt-3 text-center text-sm text-brown">{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </DetailBlock>
 
       {project.demoUrl ? (
@@ -361,9 +365,7 @@ export function Projects({
       <ul className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3">
         {visible.map((project, index) => (
           <li key={project.slug} className="rise-in" style={{ animationDelay: `${index * 70}ms` }}>
-            <article
-              className="paper-card relative flex h-full flex-col border-blush p-4 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift"
-            >
+            <article className="paper-card relative flex h-full flex-col border-blush p-4 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift">
               <Thumbnail project={project} />
               <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-rose-deep uppercase">
                 {project.category}

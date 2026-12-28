@@ -23,6 +23,7 @@ const button =
 
 export function Journey() {
   const [index, setIndex] = useState(0);
+  const [unavailable, setUnavailable] = useState<string[]>([]);
   const photo = photos[index];
   if (!photo) return null;
   const Icon = icons[index] ?? Camera;
@@ -77,11 +78,15 @@ export function Journey() {
                   aria-hidden="true"
                   className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-6 bg-dusty/50"
                 />
-                {photo.src ? (
+                {photo.src && !unavailable.includes(photo.src) ? (
                   <img
                     key={photo.src}
                     src={photo.src}
                     alt={photo.alt}
+                    onError={(event) => {
+                      const url = event.currentTarget.getAttribute("src");
+                      if (url) setUnavailable((previous) => [...previous, url]);
+                    }}
                     className="block h-auto max-h-[17rem] w-auto max-w-full object-contain sm:max-h-[21rem]"
                   />
                 ) : (

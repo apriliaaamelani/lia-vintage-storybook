@@ -20,7 +20,7 @@ function CertificateImage({ certificate, large }: { certificate: Certificate; la
         src={certificate.imageUrl}
         alt={`${certificate.name} certificate`}
         loading="lazy"
-        className={cn("w-full", large ? "h-auto" : "aspect-[4/3] object-cover")}
+        className={cn("w-full", large ? "h-auto" : "aspect-[4/3] object-contain")}
       />
     );
   }
