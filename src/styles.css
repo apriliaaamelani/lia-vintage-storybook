@@ -157,7 +157,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-plain);
     line-height: 1.65;
   }
 
@@ -207,10 +207,9 @@
 
 @utility paper-card {
   background-color: var(--lace);
-  background-image: linear-gradient(135deg, oklch(0.992 0.007 80.7), oklch(0.965 0.016 80));
-  border: 1px solid oklch(0.88 0.03 40);
-  border-radius: 3px;
-  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 6px 22px -16px var(--brown);
 }
 
 @utility paper-lift {
@@ -219,7 +218,7 @@
     box-shadow 0.35s ease;
   &:hover,
   &:focus-within {
-    transform: translateY(-5px) rotate(-0.3deg);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
   }
 }
@@ -346,3 +345,16 @@
     transform: none;
   }
 }
+
+/* Shared section spacing and alternating paper tones. */
+main > section {
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
+  background-image: none;
+}
+main > :is(#about, #certifications) { background-color: var(--lace); }
+main > :is(#projects, #contact) { background-color: var(--ivory); }
+main > #experience { background-color: color-mix(in srgb, var(--blush) 35%, var(--lace)); }
+main > #home { padding-block: clamp(4rem, 8vw, 8rem); }
+header .lace-h, main > section > .lace-h, footer .lace-h { display: none; }
+header { background: var(--lace); border-bottom: 1px solid var(--blush); }
+#experience figure { box-shadow: 0 12px 32px -18px var(--brown); }

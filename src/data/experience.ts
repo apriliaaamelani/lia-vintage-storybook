@@ -1,39 +1,15 @@
-/** Timeline entries. `null` / empty fields show a "to be added" note. */
-export type ExperienceEntry = {
-  organization: string;
-  role: string | null;
-  date: string | null;
-  description: string | null;
-  skills: string[];
-};
+// Add 1.jpg, 2.jpg and 3.jpg (or PNG, JPEG, WebP) to src/assets/coding-camp.
+const images = import.meta.glob<string>(
+  "../assets/coding-camp/[123].{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  { eager: true, import: "default", query: "?url" },
+);
 
-export const experience: ExperienceEntry[] = [
-  {
-    organization: "Coding Camp Powered by DBS Foundation",
-    role: null,
-    date: null,
-    description: null,
-    skills: [],
-  },
-  {
-    organization: "AWS AI Academy",
-    role: null,
-    date: null,
-    description: null,
-    skills: [],
-  },
-  {
-    organization: "Microsoft Elevate Training Center",
-    role: null,
-    date: null,
-    description: null,
-    skills: [],
-  },
-  {
-    organization: "Professional Work Experience",
-    role: null,
-    date: null,
-    description: null,
-    skills: [],
-  },
-];
+export const photos = [
+  "aspect-[4/3] w-[min(70vw,20rem)] bg-[#edd7d0]",
+  "aspect-[3/4] w-[min(60vw,12rem)] bg-[#dedfcf]",
+  "aspect-[3/2] w-[min(70vw,20rem)] bg-[#eee0c8]",
+].map((preview, index) => ({
+  preview,
+  alt: `Coding Camp — Machine Learning, photo ${index + 1}`,
+  src: Object.entries(images).find(([path]) => path.includes(`/${index + 1}.`))?.[1],
+}));

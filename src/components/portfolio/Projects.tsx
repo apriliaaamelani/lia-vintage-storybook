@@ -60,7 +60,7 @@ function Thumbnail({ project, className }: { project: Project; className?: strin
       <span className="flex size-16 items-center justify-center rounded-full border border-dusty bg-lace text-rose shadow-paper">
         <Icon className="size-7" />
       </span>
-      <span className="font-script text-2xl text-rose-deep">{project.category}</span>
+      <span className="font-display text-xl italic text-rose-deep">{project.category}</span>
     </div>
   );
 }
@@ -358,11 +358,11 @@ export function Projects({
         })}
       </div>
 
-      <ul className="mx-auto grid max-w-6xl gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3">
         {visible.map((project, index) => (
           <li key={project.slug} className="rise-in" style={{ animationDelay: `${index * 70}ms` }}>
             <article
-              className="paper-card relative flex h-full flex-col border-rose-deep! p-4 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift"
+              className="paper-card relative flex h-full flex-col border-blush p-4 transition duration-300 focus-within:shadow-lift hover:-translate-y-1 hover:shadow-lift"
             >
               <Thumbnail project={project} />
               <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-rose-deep uppercase">
@@ -417,7 +417,7 @@ export function Projects({
                 <DialogTitle className="font-display text-3xl leading-tight font-semibold text-ink">
                   {openProject.title}
                 </DialogTitle>
-                <DialogDescription className="font-script text-2xl text-rose-deep">
+                <DialogDescription className="font-display text-xl italic text-rose-deep">
                   a page from my project diary
                 </DialogDescription>
               </DialogHeader>

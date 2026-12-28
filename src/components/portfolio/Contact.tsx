@@ -3,7 +3,7 @@ import { Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
-import { Reveal, Rose, SectionHeading, ToBeAdded, btnOff, btnPrimary } from "./decor";
+import { Reveal, SectionHeading, ToBeAdded, btnOff, btnPrimary } from "./decor";
 import { socialItems } from "./links";
 
 const display: Record<string, string | null> = {
@@ -25,9 +25,8 @@ export function Contact() {
           </svg>
         </div>
 
-        <article className="paper-card ruled-paper relative mx-3 mb-10 px-6 pt-9 pb-12 sm:mx-6 sm:px-12">
-          <Rose className="absolute -top-6 -right-4 w-16 rotate-12" />
-          <p className="font-script text-4xl text-rose-deep">Hello there,</p>
+        <article className="paper-card relative mb-8 p-6 sm:p-10">
+          <p className="font-display text-2xl text-rose-deep">Hello there,</p>
           <p className="mt-4 text-lg leading-[1.85rem] text-ink">
             Have an opportunity or project in mind? I'd love to connect and explore how we can
             create meaningful solutions together.
@@ -72,7 +71,7 @@ export function Contact() {
                 <span className="sr-only"> (email to be added)</span>
               </button>
             )}
-            <p className="font-script text-3xl text-rose-deep">with love, {profile.nickname} ♡</p>
+            <p className="font-display text-xl italic text-rose-deep">with love, {profile.nickname} ♡</p>
           </div>
 
           {/* wax seal */}

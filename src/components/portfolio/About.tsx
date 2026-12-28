@@ -2,8 +2,7 @@ import { GraduationCap } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-import { Reveal, Rose, SectionHeading, Washi, chip } from "./decor";
-import { Polaroid } from "./Hero";
+import { Reveal, SectionHeading, chip } from "./decor";
 
 export function About() {
   const { education } = profile;
@@ -11,12 +10,9 @@ export function About() {
     <section id="about" className="bg-paper px-4 py-24 sm:px-6">
       <SectionHeading title="About Me" script="profile" />
       <Reveal className="mx-auto max-w-5xl">
-        <div className="paper-card relative grid gap-10 p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr]">
-          <Washi className="-top-3 left-1/2 -ml-13 rotate-1" />
-          <div className="space-y-8">
-            <Polaroid caption="that's me" className="mx-auto max-w-60 -rotate-3" />
-            <div className="relative border border-blush bg-ivory p-5">
-              <Washi className="washi-sage -top-3 left-4 w-16 -rotate-6" />
+        <div className="grid items-start gap-10 md:grid-cols-[1.65fr_1fr] lg:gap-16">
+          <div className="md:order-last">
+            <div className="rounded-2xl border border-blush bg-ivory p-6">
               <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-ink">
                 <GraduationCap className="size-5 text-rose" aria-hidden="true" />
                 Education
@@ -30,12 +26,12 @@ export function About() {
           </div>
 
           <div>
-            <div className="ruled-paper space-y-[1.85rem] leading-[1.85rem] text-ink">
+            <div className="space-y-4 text-lg leading-relaxed text-ink">
               {profile.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <p className="mt-6 font-script text-3xl leading-snug text-rose-deep">
+            <p className="mt-6 font-display text-xl italic leading-snug text-rose-deep">
               “{profile.motto}”
             </p>
 
@@ -48,7 +44,6 @@ export function About() {
               ))}
             </ul>
           </div>
-          <Rose className="absolute -right-5 -bottom-6 w-16 rotate-12" />
         </div>
       </Reveal>
     </section>

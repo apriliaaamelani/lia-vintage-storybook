@@ -103,7 +103,6 @@ export function Reveal({
 export function SectionHeading({
   title,
   subtitle,
-  script,
   eyebrow,
 }: {
   title: string;
@@ -114,17 +113,12 @@ export function SectionHeading({
   eyebrow?: string;
 }) {
   return (
-    <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-      {script ? <p className="font-script text-3xl text-rose-deep">{script}</p> : null}
-      {eyebrow ? (
-        <p className="mb-3 font-plain text-sm font-medium tracking-[0.3em] text-rose-deep uppercase">
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2 className="font-display text-4xl font-semibold text-ink sm:text-5xl">{title}</h2>
-      <Sprig className="mx-auto mt-3 h-6 w-32" />
-      {subtitle ? <p className="mt-3 text-lg text-brown italic">{subtitle}</p> : null}
-    </Reveal>
+    <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+  {eyebrow && <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-rose-deep uppercase">{eyebrow}</p>}
+  <h2 className="font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">{title}</h2>
+  <span aria-hidden="true" className="mx-auto mt-5 block h-0.5 w-10 bg-dusty" />
+  {subtitle && <p className="mt-4 text-lg text-brown">{subtitle}</p>}
+</Reveal>
   );
 }
 
@@ -144,10 +138,10 @@ export function ToBeAdded({ label = "To be added", className }: { label?: string
 }
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold tracking-wide text-primary-foreground shadow-paper transition duration-300 hover:-translate-y-0.5 hover:bg-rose-deep hover:shadow-lift cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold tracking-wide text-primary-foreground transition-colors duration-200 hover:bg-rose-deep cursor-pointer";
 
 export const btnOutline =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-rose bg-lace px-6 py-2.5 text-sm font-semibold tracking-wide text-rose-deep shadow-paper transition duration-300 hover:-translate-y-0.5 hover:bg-blush hover:shadow-lift cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-rose bg-lace px-6 py-2.5 text-sm font-semibold tracking-wide text-rose-deep transition-colors duration-200 hover:bg-blush cursor-pointer";
 
 export const btnOff =
   "inline-flex items-center justify-center gap-2 rounded-full border border-dashed border-dusty bg-ivory px-6 py-2.5 text-sm font-semibold tracking-wide text-brown cursor-not-allowed";

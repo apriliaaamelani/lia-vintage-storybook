@@ -3,13 +3,11 @@ import { Menu, X } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-import { Bow } from "./decor";
 import { CvButton } from "./links";
 
 const links = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#certifications", label: "Certifications" },
@@ -23,11 +21,10 @@ export function Navbar() {
       <div className="border-b border-blush bg-ivory/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <a href="#home" className="flex shrink-0 items-center gap-2" aria-label={`${profile.name} — home`}>
-            <span className="relative flex size-11 items-center justify-center rounded-full border border-dusty bg-lace font-display text-lg font-semibold text-rose-deep italic shadow-paper">
+            <span className="relative flex size-11 items-center justify-center rounded-full bg-blush font-display text-lg font-semibold text-rose-deep">
               {profile.initials}
-              <Bow className="absolute -bottom-2 left-1/2 w-6 -translate-x-1/2" />
             </span>
-            <span className="hidden font-script text-2xl text-rose-deep sm:inline xl:inline lg:hidden">
+            <span className="hidden font-display text-xl text-rose-deep sm:inline xl:inline lg:hidden">
               {profile.name}
             </span>
           </a>

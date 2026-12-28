@@ -1,78 +1,32 @@
 import { ArrowDown } from "lucide-react";
-
 import { profile } from "@/data/profile";
-
-import { Rose, Washi, btnPrimary } from "./decor";
+import { btnPrimary } from "./decor";
 import { CvButton, SocialLinks } from "./links";
-
-export function Polaroid({ caption, className }: { caption: string; className?: string }) {
-  return (
-    <figure className={`relative bg-lace p-3 pb-4 shadow-lift ${className ?? ""}`}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-blush-paper">
-        {profile.photoUrl ? (
-          <img
-            src={profile.photoUrl}
-            alt={`Portrait of ${profile.name}`}
-            width={960}
-            height={1200}
-            className="size-full object-cover object-top mix-blend-multiply"
-          />
-        ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-3 border border-dashed border-dusty p-4 text-center">
-            <Rose className="w-16" />
-            <p className="font-display text-lg text-rose-deep italic">Profile photo</p>
-            <p className="text-sm text-brown">to be added</p>
-          </div>
-        )}
-      </div>
-      <figcaption className="pt-3 text-center font-script text-3xl text-rose-deep">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-linen">
-      {/* floral fabric + lace, like the reference */}
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-14 bg-floral sm:w-24 lg:w-[34%]" />
-      <div aria-hidden="true" className="lace-v absolute inset-y-0 left-14 sm:left-24 lg:left-[34%]" />
-
-      <div className="relative mx-auto max-w-6xl px-4 pt-20 pb-20 sm:px-6 lg:pt-24 lg:pb-28">
-        <div className="paper-card rise-in relative mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-12">
-          <Washi className="-top-3 left-8 -rotate-3" />
-          <Washi className="washi-sage -top-3 right-8 rotate-2" />
-          <p className="font-plain text-sm font-medium tracking-[0.25em] text-rose-deep uppercase sm:text-base">
-            Welcome to My Portfolio
+    <section id="home" className="bg-ivory px-5 sm:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.45fr_1fr] lg:gap-20">
+        <div className="rise-in">
+          <p className="flex items-center gap-3 text-sm font-medium tracking-[0.14em] text-rose-deep uppercase">
+            <span className="h-px w-8 bg-dusty" />{profile.focusLine}
           </p>
-          <h1 className="mt-3 font-display text-3xl leading-tight font-semibold text-ink sm:text-4xl">
-            Hi, I'm{" "}
-            <span className="block font-script text-6xl leading-[1.15] font-normal text-rose sm:text-7xl">
-              {profile.name}!
-            </span>
-          </h1>
-          <p className="mt-4 font-display text-xl text-brown italic">{profile.role}</p>
-          <p className="mt-1 text-sm font-semibold tracking-[0.14em] text-rose-deep uppercase">
-            {profile.focusLine}
-          </p>
-          <p className="mt-5 max-w-xl text-[1.05rem] text-ink">{profile.intro}</p>
-          <p className="mt-4 border-l-2 border-dusty pl-3 font-display text-brown italic">
-            “{profile.tagline}”
-          </p>
-
+          <h1 className="mt-5 font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.1] font-medium tracking-tight text-ink">{profile.name}</h1>
+          <p className="mt-3 font-display text-xl text-rose-deep italic lg:text-3xl">{profile.role}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-brown">{profile.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#projects" className={btnPrimary}>
-              Explore My Projects
-              <ArrowDown className="size-4" aria-hidden="true" />
-            </a>
+            <a href="#projects" className={btnPrimary}>View projects <ArrowDown className="size-4" aria-hidden="true" /></a>
             <CvButton />
           </div>
-          <SocialLinks className="mt-7" />
+          <SocialLinks className="mt-6" />
         </div>
-
+        {profile.photoUrl && (
+          <div className="relative mx-auto w-full max-w-72 md:max-w-sm">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full rounded-b-2xl border border-dusty" />
+            <img src={profile.photoUrl} alt={profile.name} width={960} height={1200} className="relative aspect-[4/5] w-full rounded-t-full rounded-b-2xl bg-blush object-cover object-top" />
+          </div>
+        )}
       </div>
-      <div aria-hidden="true" className="lace-h absolute inset-x-0 bottom-0 rotate-180" />
     </section>
   );
 }

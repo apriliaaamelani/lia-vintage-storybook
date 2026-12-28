@@ -45,7 +45,7 @@ export function Certificates() {
         subtitle="Milestones and achievements from my learning journey."
         script="little milestones"
       />
-      <ul className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {certificates.map((certificate, index) => (
           <li key={certificate.name}>
             <Reveal delay={(index % 3) * 90} className="h-full">
@@ -54,9 +54,9 @@ export function Certificates() {
                   type="button"
                   onClick={() => setOpen(certificate)}
                   aria-label={`Enlarge certificate: ${certificate.name}`}
-                  className="group relative cursor-pointer border-[10px] border-double border-brown bg-lace p-2 shadow-lift"
+                  className="group relative cursor-pointer overflow-hidden rounded-xl border border-blush bg-lace p-2"
                 >
-                  <span className="block border border-dusty">
+                  <span className="block overflow-hidden rounded-lg">
                     <CertificateImage certificate={certificate} />
                   </span>
                   <span className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-paper transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -99,7 +99,7 @@ export function Certificates() {
                   {[open.issuer, open.date].filter(Boolean).join(" · ") || "Details to be added"}
                 </DialogDescription>
               </DialogHeader>
-              <div className="border-[10px] border-double border-brown bg-lace p-2">
+              <div className="overflow-hidden rounded-xl border border-blush bg-lace p-2">
                 <CertificateImage certificate={open} large />
               </div>
             </>

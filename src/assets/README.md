@@ -14,7 +14,7 @@ After adding a file, point to it from the matching file in `src/data/`:
 - `src/data/profile.ts` — name, bio, photo, CV, email and social links
 - `src/data/skills.ts` — skill categories
 - `src/data/projects.ts` — projects and their details
-- `src/data/experience.ts` — timeline entries
+- `src/data/experience.ts` — Coding Camp gallery. Place 1.jpg, 2.jpg and 3.jpg in src/assets/coding-camp/
 - `src/data/certificates.ts` — certificates
 
 Anything left as `null` shows a gentle "to be added" note, and buttons

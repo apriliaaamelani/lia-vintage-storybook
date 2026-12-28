@@ -3,13 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
 import { Certificates } from "@/components/portfolio/Certificates";
 import { Contact } from "@/components/portfolio/Contact";
-import { Education } from "@/components/portfolio/Education";
 import { Footer } from "@/components/portfolio/Footer";
 import { Hero } from "@/components/portfolio/Hero";
 import { Journey } from "@/components/portfolio/Journey";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Projects } from "@/components/portfolio/Projects";
-import { Skills } from "@/components/portfolio/Skills";
 
 type HomeSearch = { category?: string; project?: string };
 
@@ -72,7 +70,6 @@ function Index() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Projects
           category={search.category}
           openSlug={search.project}
@@ -81,7 +78,6 @@ function Index() {
         />
         <Journey />
         <Certificates />
-        <Education />
         <Contact />
       </main>
       <Footer />
