@@ -2,28 +2,28 @@ import { ArrowUp } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-import { Sprig } from "./decor";
 import { SocialLinks } from "./links";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-blush bg-lace px-4 py-8 sm:px-6">
-      <div aria-hidden="true" className="lace-h absolute inset-x-0 top-0" />
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-6 py-8 text-center">
-        <p className="font-display text-xl text-rose-deep">Made with love by {profile.name} ♡</p>
-        <Sprig className="h-5 w-28" />
-        <p className="text-sm font-semibold tracking-[0.14em] text-brown uppercase">
-          {profile.footerLine}
-        </p>
-        <SocialLinks className="mt-2" />
+    <footer className="border-t border-blush bg-lace px-5 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
+        <div>
+          <p className="font-display text-xl font-semibold text-ink">{profile.name}</p>
+          <p className="mt-1 text-sm text-brown">{profile.role}</p>
+        </div>
+        <SocialLinks />
         <a
           href="#home"
-          className="mt-3 inline-flex items-center gap-2 rounded-full border border-rose bg-lace px-4 py-2 text-sm font-semibold text-rose-deep transition duration-300 hover:-translate-y-0.5 hover:bg-blush"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-rose-deep hover:underline"
         >
-          <ArrowUp className="size-4" aria-hidden="true" />
           Back to top
+          <ArrowUp className="size-4" aria-hidden="true" />
         </a>
       </div>
+      <p className="mx-auto mt-6 max-w-6xl border-t border-blush pt-5 text-center text-sm text-brown md:text-left">
+        &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+      </p>
     </footer>
   );
 }

@@ -1,88 +1,58 @@
-import { Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import { profile } from "@/data/profile";
-import { cn } from "@/lib/utils";
 
-import { Reveal, SectionHeading, ToBeAdded, btnOff, btnPrimary } from "./decor";
+import { Reveal, SectionHeading, btnPrimary } from "./decor";
 import { socialItems } from "./links";
-
-const display: Record<string, string | null> = {
-  GitHub: profile.github,
-  LinkedIn: profile.linkedin,
-  Email: profile.email,
-};
 
 export function Contact() {
   return (
-    <section id="contact" className="relative bg-linen px-4 py-24 sm:px-6">
-      <div aria-hidden="true" className="lace-h absolute inset-x-0 top-0" />
-      <SectionHeading title="Let's Connect!" script="write to me" />
-      <Reveal className="relative mx-auto max-w-3xl">
-        {/* envelope back + flap */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-24 bottom-0 rounded-sm bg-blush shadow-lift sm:inset-x-[-1.5rem]">
-          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-28 w-full">
-            <path d="M0 0 50 38 100 0" fill="var(--blush)" stroke="var(--dusty)" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </div>
-
-        <article className="paper-card relative mb-8 p-6 sm:p-10">
-          <p className="font-display text-2xl text-rose-deep">Hello there,</p>
-          <p className="mt-4 text-lg leading-[1.85rem] text-ink">
-            Have an opportunity or project in mind? I'd love to connect and explore how we can
-            create meaningful solutions together.
+    <section id="contact" className="bg-ivory px-5 sm:px-8">
+      <SectionHeading title="Let's Connect" />
+      <Reveal className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2 md:gap-16">
+        <div>
+          <p className="max-w-md text-lg leading-relaxed text-ink">
+            I welcome opportunities to work on machine learning, MLOps, and data engineering
+            projects. To discuss a role or collaboration, send me a brief overview of your team and
+            what you’re building.
           </p>
-
-          <ul className="mt-7 space-y-3">
-            {socialItems.map(({ label, url, Icon }) => (
-              <li key={label} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-full border border-dusty bg-lace text-rose-deep">
-                  <Icon className="size-4.5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold tracking-[0.14em] text-rose-deep uppercase">
-                    {label}
-                  </span>
-                  {url ? (
-                    <a
-                      href={url}
-                      {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}
-                      className="block truncate text-ink underline underline-offset-4 hover:text-rose-deep"
-                    >
-                      {display[label]}
-                    </a>
-                  ) : (
-                    <ToBeAdded />
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            {profile.email ? (
+          {profile.email && (
+            <div className="mt-6">
               <a href={`mailto:${profile.email}`} className={btnPrimary}>
                 <Mail className="size-4" aria-hidden="true" />
-                Contact Me
+                Send an email
               </a>
-            ) : (
-              <button type="button" disabled title="Email to be added" className={cn(btnOff)}>
-                <Mail className="size-4" aria-hidden="true" />
-                Contact Me
-                <span className="sr-only"> (email to be added)</span>
-              </button>
-            )}
-            <p className="font-display text-xl italic text-rose-deep">with love, {profile.nickname} ♡</p>
-          </div>
-
-          {/* wax seal */}
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-8 left-1/2 -ml-8 flex size-16 items-center justify-center rounded-full bg-rose font-display text-xl font-semibold text-lace italic shadow-lift ring-4 ring-rose-deep/40 ring-inset"
-          >
-            {profile.initials}
-          </span>
-        </article>
-        <div className="h-16" />
+            </div>
+          )}
+        </div>
+        <ul className="divide-y divide-blush">
+          {socialItems.map(({ label, url, Icon }) =>
+            url ? (
+              <li key={label}>
+                <a
+                  href={url}
+                  {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}
+                  className="group flex items-center gap-4 py-4 text-ink transition-colors hover:text-rose-deep"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blush/50 text-rose-deep">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{label}</span>
+                    <span className="block text-sm text-brown [overflow-wrap:anywhere]">
+                      {url.startsWith("mailto:")
+                        ? profile.email
+                        : label === "GitHub"
+                          ? "View repositories"
+                          : "View professional profile"}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="size-5 shrink-0 text-rose-deep" aria-hidden="true" />
+                </a>
+              </li>
+            ) : null,
+          )}
+        </ul>
       </Reveal>
     </section>
   );
