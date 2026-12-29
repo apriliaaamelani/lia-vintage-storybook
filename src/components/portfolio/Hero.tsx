@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { profile } from "@/data/profile";
 import { btnPrimary } from "./decor";
-import { CvButton, SocialLinks } from "./links";
+import { SocialLinks } from "./links";
 
 export function Hero() {
   return (
@@ -16,7 +16,6 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brown">{profile.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#projects" className={btnPrimary}>View projects <ArrowDown className="size-4" aria-hidden="true" /></a>
-            <CvButton />
           </div>
           <SocialLinks className="mt-6" />
         </div>

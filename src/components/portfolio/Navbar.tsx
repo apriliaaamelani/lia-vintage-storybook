@@ -3,7 +3,6 @@ import { Menu, X } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-import { CvButton } from "./links";
 
 const links = [
   { href: "#home", label: "Home" },
@@ -44,8 +43,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <CvButton className="hidden px-4 py-2 sm:inline-flex" />
+          <div className="flex items-center gap-2 lg:hidden">
             <button
               type="button"
               className="flex size-11 items-center justify-center rounded-full border border-dusty bg-lace text-rose-deep lg:hidden"
@@ -73,9 +71,6 @@ export function Navbar() {
                   </a>
                 </li>
               ))}
-              <li className="px-3 pt-3 pb-2 sm:hidden">
-                <CvButton className="w-full" />
-              </li>
             </ul>
           </nav>
         ) : null}

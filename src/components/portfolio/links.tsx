@@ -1,9 +1,7 @@
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
-
-import { btnOff, btnOutline } from "./decor";
 
 export const socialItems = [
   { label: "GitHub", url: profile.github, Icon: Github },
@@ -45,23 +43,5 @@ export function SocialLinks({ className }: { className?: string }) {
         );
       })}
     </ul>
-  );
-}
-
-export function CvButton({ className, primary }: { className?: string; primary?: string }) {
-  if (profile.cvUrl) {
-    return (
-      <a href={profile.cvUrl} download className={cn(primary ?? btnOutline, className)}>
-        <Download className="size-4" aria-hidden="true" />
-        Download CV
-      </a>
-    );
-  }
-  return (
-    <button type="button" disabled title="CV coming soon" className={cn(btnOff, className)}>
-      <Download className="size-4" aria-hidden="true" />
-      Download CV
-      <span className="sr-only"> (coming soon)</span>
-    </button>
   );
 }
